@@ -1,0 +1,44 @@
+# Federated Learning IoT Configuration
+
+# Global Settings
+experiment_name: "FL_IoT_Experiment"
+random_seed: 42
+
+# IoT Device Settings
+iot_devices:
+  num_clients: 10
+  data_distribution: "non_iid" # "iid" or "non_iid"
+  min_samples_per_client: 100
+  max_samples_per_client: 500
+
+# Model Settings
+model:
+  type: "cnn" # "cnn" or "mlp"
+  input_channels: 1
+  num_classes: 10
+
+# Federated Learning Settings
+federated:
+  num_rounds: 50
+  local_epochs: 5
+  batch_size: 32
+  learning_rate: 0.01
+  aggregation_method: "fedavg" # "fedavg", "fedprox", "fedavgm"
+  client_fraction: 0.5 # Fraction of clients participating per round
+
+# FedProx specific
+fedprox:
+  mu: 0.01 # Proximal term coefficient
+
+# Network Simulation Settings
+network:
+  min_delay_ms: 10
+  max_delay_ms: 500
+  packet_loss_rate: 0.05
+  bandwidth_kbps: 1000 # Simulated bandwidth
+
+# Evaluation Settings
+evaluation:
+  test_frequency: 5 # Evaluate every N rounds
+  save_model: true
+  output_dir: "./results"
